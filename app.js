@@ -114,10 +114,69 @@ function clickerPrice(n){ return CLICKER_BASE + (n - CLICKER_MIN) * CLICKER_STEP
    personalize: true customer types a name (max nameMax letters)
    nameClicker: true name clicker — 1–8 clickers, one letter each
    ============================================================ */
-// Product data now lives in products.json (edited via the Pages CMS admin
-// panel) instead of being hardcoded here. It's loaded asynchronously below —
-// see loadProducts() near the bottom of this file.
-let PRODUCTS = [];
+const PRODUCTS = [
+  { id: "crayon-lipbalm-holder", name: "Crayon Lip Balm Holder", price: 7.00, category: "gifts", images: ["02dd53f5-76bd-4a1d-82bc-26e3c6dc790e.JPG"] },
+  { id: "macaron-clicker", name: "Macaron Clicker", price: 5.00, category: "fidgets", images: ["Macaron.JPG"], best: true },
+  { id: "name-clicker", name: "Name Clicker", price: CLICKER_BASE, priceFrom: true, category: "fidgets", images: ["nameclicker.jpeg"], personalize: true, nameClicker: true, isNew: true, note: "One clicker per letter" },
+  { id: "icecream-lipbalm-holder", name: "Ice Cream Lip Balm Holder", price: 6.00, category: "gifts", images: ["icecream.JPG"] },
+  { id: "expandable-sword", name: "Expandable Sword", price: 15.00, category: "fidgets", images: ["Sword.JPG"], best: true },
+  { id: "minecraft-clickers", name: "Minecraft Clickers", price: 6.00, category: "fidgets", images: ["1629894a-6a3f-4a4f-8609-26e7d115ca1b.JPG"] },
+  { id: "dumpling-clickers", name: "Dumpling Clickers", price: 5.00, category: "fidgets", images: ["DUmpling.JPG"] },
+  { id: "pancake-clickers", name: "Pancake Clickers", price: 5.00, category: "fidgets", images: ["Panckakeclicker.JPG"] },
+  { id: "cookie-oreo-clickers", name: "Cookies & Oreo Clickers", price: 5.00, category: "fidgets", images: ["051bfb81-ea6b-4c7f-a8e5-2b9d0bf1d23f.JPG"], best: true },
+  { id: "fake-iphone", name: "Fake iPhone", price: 7.00, category: "gifts", images: ["Iphone.jpeg"] },
+  { id: "keychain-1", name: "$1 Keychains / Bag Charms", price: 1.00, category: "keychains", images: ["1dollar.jpeg"] },
+  { id: "keychain-2", name: "$2 Keychains / Bag Charms", price: 2.00, category: "keychains", images: ["Keychains2.jpeg"], best: true },
+  { id: "keychain-3-custom", name: "$3 Name Keychains", price: 3.00, category: "keychains", images: ["3doller.jpeg"], personalize: true, nameMax: 10 },
+  { id: "vanity-organizer", name: "Vanity Organizer", price: 10.00, category: "jewelry", images: ["IMG_5659.jpeg"], size: "5.5 inches wide" },
+  { id: "spilling-drink", name: "Spilling Drink", price: 12.00, category: "gifts", images: ["Spilling.jpeg"], size: "Height 8 inches, plate diameter 5 inches" },
+  { id: "long-dragon", name: "50\" Long Dragon", price: 17.00, category: "fidgets", images: ["dragon.jpeg"], size: "50 inches long", best: true },
+  { id: "nurse-pen-holder", name: "Nurse Pen Holder", price: 7.00, category: "desk", images: ["nurse1.jpeg"] },
+  { id: "polo-pen-holder", name: "Polo T-Shirt Pen Holder", price: 7.00, category: "desk", images: ["Coller.jpeg"] },
+  { id: "shoe-pencil-holder", name: "Shoe Pencil Holder", price: 7.00, category: "desk", images: ["IMG_5604.jpeg"], size: "Length 6 inches, height 3 inches", personalize: true, nameMax: 10 },
+  { id: "bookmark-holder", name: "Bookmark Holder", price: 5.00, category: "desk", images: ["BookmarkHolder.jpeg"], note: "Bookmark not included" },
+  { id: "dna-pencil-holder", name: "DNA Pencil Holder", price: 8.50, category: "desk", images: ["DNA.jpeg"] },
+  { id: "pi-pencil-holder", name: "Pi Pencil Holder", price: 7.00, category: "desk", images: ["Pi.jpeg"] },
+  { id: "jewelry-stand", name: "Jewelry Stand", price: 7.00, category: "jewelry", images: ["Jelewry holdger.jpeg"] },
+  { id: "world-map-pencil-holder", name: "World Map Pencil Holder", price: 6.50, category: "desk", images: ["World map.jpeg"] },
+  { id: "zipper-bookmark", name: "Zipper Bookmark", price: 2.00, category: "desk", images: ["Bookmark.jpeg"] },
+  { id: "dragon-fidget", name: "Dragon Fidget", price: 7.00, category: "fidgets", images: ["Dragon fidget toy.jpeg"], size: "15 inches long" },
+  { id: "puffer-jacket-holder", name: "Puffer Jacket Holder", price: 8.00, category: "desk", images: ["IMG_5344 2.JPG"], size: "Height 3.25 inches, width 4.5 inches" },
+  { id: "dress-utility-holder", name: "Dress Utility Holder", price: 7.00, category: "desk", images: ["IMG_5364.jpeg"], size: "Height 4 inches, width 4.5 inches" },
+  { id: "tissue-box", name: "Tissue Box Cover", price: 6.00, category: "desk", images: ["IMG_5347.jpg"] },
+  { id: "vanity-tray", name: "Vanity Tray", price: 6.00, category: "jewelry", images: ["IMG_5343 2.JPG"] },
+  { id: "heart-pencil-holder", name: "Heart Pencil Holder", price: 6.00, category: "desk", images: ["IMG_5144.JPG"] },
+  { id: "jewelry-stand-no-tray", name: "Jewelry Stand (No Tray)", price: 8.00, category: "jewelry", images: ["jewellery-stand.jpeg"], size: "Height 7 inches" },
+  { id: "jewelry-stand-with-tray", name: "Jewelry Stand (With Tray)", price: 10.00, category: "jewelry", images: ["IMG_5136.JPG"], size: "Height 7 inches, base plate diameter 5.5 inches", best: true },
+  { id: "qtip-travel-case", name: "Q-tip Travel Case", price: 3.00, category: "desk", images: ["IMG_5345.JPG"] },
+  { id: "airpod-case", name: "AirPod Case", price: 4.00, category: "jewelry", images: ["IMG_5150 2.JPG"] },
+  { id: "toad-pencil-holder", name: "Toad Pencil Holder", price: 6.50, category: "desk", images: ["toad-pencil-holder.jpeg"], size: "Height 3.5 inches, width 3 inches" },
+  { id: "heel-makeup-holder", name: "Heel Makeup Holder", price: 7.00, category: "jewelry", images: ["shoe-makeup-holder.jpeg"], size: "Height 5.5 inches, width 5.25 inches" },
+  { id: "female-doctor-coat-holder", name: "Female Doctor Coat Pencil Holder", price: 7.00, category: "desk", images: ["doctor-coat-pencil-holder.jpeg"], size: "Height 4 inches, width 4 inches" },
+  { id: "male-doctor-coat-holder", name: "Male Doctor Coat Utility Holder", price: 9.00, category: "desk", images: ["Malecoat.jpeg"], size: "Height 4 inches, width 6 inches" },
+  { id: "phone-case", name: "Phone Case", price: 3.50, category: "jewelry", images: ["IMG_5341 2.JPG"] },
+  { id: "fidget-toy", name: "Fidget Toy", price: 4.00, category: "fidgets", images: ["IMG_5146.JPG"] },
+  { id: "cute-dog", name: "Cute Dog", price: 4.00, category: "fidgets", images: ["CFDBDA3A-682A-4A75-915D-78069C838251.jpg"] },
+  { id: "travel-toothbrush-holder", name: "Travel Toothbrush Holder", price: 5.00, category: "jewelry", images: ["Toothbrush holder.jpeg"], size: "Height 8 inches, diameter 1.5 inches" },
+  { id: "gift-card-holder", name: "Cute Gift Card Holder", price: 3.00, category: "gifts", images: ["IMG_5361.jpeg"] },
+  /* ---- New prints, all $5 ---- */
+  { id: "ghost-pumpkin", name: "Ghost in a Pumpkin", price: 5.00, category: "gifts", images: ["IMG_9755.jpg", "IMG_9756.jpg"], isNew: true },
+  { id: "whack-a-mole", name: "Whack-A-Mole Game", price: 5.00, category: "fidgets", images: ["IMG_9758.jpg", "IMG_9759.jpg"], isNew: true },
+  { id: "munchables-tray", name: "Munchables Snack Tray", price: 5.00, category: "fidgets", images: ["IMG_9757.jpg"], isNew: true },
+  { id: "dragon-egg", name: "Dragon Egg", price: 5.00, category: "gifts", images: ["IMG_9762.jpg"], isNew: true },
+  { id: "ice-cream-cone", name: "Ice Cream Cone", price: 5.00, category: "gifts", images: ["IMG_9764.jpg"], isNew: true },
+  { id: "hot-dog", name: "Hot Dog", price: 5.00, category: "fidgets", images: ["IMG_9745.jpg"], isNew: true },
+  { id: "fried-egg", name: "Cute Fried Egg", price: 5.00, category: "fidgets", images: ["IMG_9751.jpg"], isNew: true },
+  { id: "puzzle-fidget-ball", name: "Puzzle Fidget Ball", price: 5.00, category: "fidgets", images: ["IMG_9752.jpg"], isNew: true },
+  { id: "emoji-container", name: "Sunglasses Emoji Container", price: 5.00, category: "gifts", images: ["IMG_9746.jpg"], isNew: true },
+  { id: "spiral-wave-sculpture", name: "Spiral Wave Sculpture", price: 5.00, category: "gifts", images: ["IMG_9744.jpg"], isNew: true },
+  { id: "spiral-cone", name: "Spiral Cone Sculpture", price: 5.00, category: "gifts", images: ["IMG_9763.jpg"], isNew: true },
+  { id: "game-controller-keychain", name: "Game Controller Keychain", price: 5.00, category: "keychains", images: ["IMG_9747.jpg"], isNew: true },
+  { id: "waffle-keychain", name: "Waffle Keychain", price: 5.00, category: "keychains", images: ["IMG_9748.jpg"], isNew: true },
+  { id: "mushroom-keychain", name: "Mushroom Keychain", price: 5.00, category: "keychains", images: ["IMG_9749.jpg"], isNew: true },
+  { id: "butter-keychain", name: "Butter Stick Keychain", price: 5.00, category: "keychains", images: ["IMG_9750.jpg"], isNew: true },
+  { id: "custom-order", name: "Custom Order", price: null, category: "custom", images: ["Customorder.jpeg"], note: "Prices vary based on request" },
+];
 
 function imgSrc(file){ return "images/" + encodeURIComponent(file).replace(/%2F/g, "/"); }
 function money(n){ return "$" + n.toFixed(2); }
@@ -133,7 +192,7 @@ function esc(s){
 
 /* ============================================================
    Cart state (persisted in localStorage)
-   A cart line: { productId, color, qty, note, personalName, clickers, clickerSound }
+   A cart line: { productId, color, qty, note, personalName, clickers }
    ============================================================ */
 const CART_KEY = "lbc_cart_v2";
 let cart = loadCart();
@@ -155,7 +214,6 @@ function sameLine(a, b){
     && a.color === b.color
     && (a.personalName || "") === (b.personalName || "")
     && (a.clickers || 0) === (b.clickers || 0)
-    && (a.clickerSound || "") === (b.clickerSound || "")
     && (a.note || "").trim() === (b.note || "").trim();
 }
 
@@ -195,7 +253,6 @@ function lineOptions(line){
   const bits = [line.color];
   if (colorSurcharge(line.color) > 0) bits.push("+" + money(colorSurcharge(line.color)));
   if (p && p.nameClicker) bits.push(`${line.clickers} clicker${line.clickers === 1 ? "" : "s"}`);
-  if (p && p.clickerOption) bits.push(line.clickerSound === "silent" ? "🤫 Silent" : "🔊 Not silent");
   if (line.personalName) bits.push(`Name: “${line.personalName}”`);
   return bits.join(" · ");
 }
@@ -286,7 +343,6 @@ let activeQty = 1;
 let activeImageIndex = 0;
 let activeName = "";
 let activeClickers = CLICKER_MIN;
-let activeClickerSound = "loud";
 let activeNote = "";
 
 function openProductModal(id){
@@ -304,7 +360,6 @@ function openProductModal(id){
   activeImageIndex = 0;
   activeName = "";
   activeClickers = CLICKER_MIN;
-  activeClickerSound = "loud";
   activeNote = "";
 
   document.getElementById("modalCategory").textContent =
@@ -317,7 +372,6 @@ function openProductModal(id){
 
   renderGallery();
   renderColorSwatches();
-  renderClickerSound();
   renderPersonalize();
   document.getElementById("itemNote").value = "";
   document.getElementById("qtyValue").textContent = activeQty;
@@ -378,20 +432,6 @@ function setPreviewTint(){
   const c = colorInfo(activeColor);
   const preview = document.getElementById("modalPreview");
   preview.style.background = c ? c.hexes[0] + "26" : "";
-}
-
-/* ---------- clicker sound (silent / not silent) ---------- */
-function renderClickerSound(){
-  const p = activeProduct;
-  const block = document.getElementById("clickerSoundBlock");
-  if (!p || !p.clickerOption){
-    block.hidden = true;
-    return;
-  }
-  block.hidden = false;
-  document.querySelectorAll("#soundOptions .sound-pill").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.sound === activeClickerSound);
-  });
 }
 
 /* ---------- name / clickers ---------- */
@@ -508,13 +548,6 @@ document.addEventListener("click", (e) => {
     renderGallery();
     return;
   }
-
-  const soundBtn = e.target.closest(".sound-pill");
-  if (soundBtn){
-    activeClickerSound = soundBtn.dataset.sound;
-    renderClickerSound();
-    return;
-  }
 });
 
 document.getElementById("nameInput").addEventListener("input", (e) => {
@@ -561,7 +594,6 @@ document.getElementById("addToCartBtn").addEventListener("click", () => {
     note: activeNote.trim(),
     personalName: activeProduct.personalize ? activeName.trim() : "",
     clickers: activeProduct.nameClicker ? activeClickers : 0,
-    clickerSound: activeProduct.clickerOption ? activeClickerSound : "",
   });
   closeProductModal();
   openCart();
@@ -693,6 +725,154 @@ function closeCheckout(){
   checkoutModal.setAttribute("aria-hidden", "true");
 }
 
+/* ============================================================
+   Order emails
+   Every paid order is emailed to the shop owner through FormSubmit
+   (free, no server needed). FIRST TIME ONLY: the first order sends
+   an "Activate FormSubmit" email to this address — open it and click
+   Activate, or no order emails will arrive. After activating,
+   FormSubmit gives you a random code you can paste in place of the
+   email address below so the address isn't visible in the site code.
+   ============================================================ */
+const ORDER_EMAIL = "lilbots3dprinting@gmail.com";
+const ORDER_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/" + ORDER_EMAIL;
+
+function sendOrderEmail(details, lines, total){
+  try{
+    const payer = details.payer || {};
+    const name = payer.name ? `${payer.name.given_name || ""} ${payer.name.surname || ""}`.trim() : "";
+    const ship = (details.purchase_units && details.purchase_units[0] && details.purchase_units[0].shipping) || null;
+    const addr = ship && ship.address
+      ? [ship.name && ship.name.full_name, ship.address.address_line_1, ship.address.address_line_2,
+         [ship.address.admin_area_2, ship.address.admin_area_1, ship.address.postal_code].filter(Boolean).join(", "),
+         ship.address.country_code].filter(Boolean).join(" · ")
+      : "Not provided";
+    const payload = {
+      _subject: `New order ${money(total)} — Little Bot Creations`,
+      _template: "table",
+      _captcha: "false",
+      "Order ID (PayPal)": details.id || "",
+      "Total paid": money(total),
+      "Customer": name || "Not provided",
+      email: payer.email_address || "",          // FormSubmit uses this as Reply-To
+      "Ship to": addr,
+      "Order time": new Date().toLocaleString(),
+    };
+    lines.forEach((line, i) => {
+      const p = byId(line.productId);
+      const note = (line.note || "").trim();
+      payload[`Item ${i + 1}`] =
+        `${p ? p.name : line.productId} × ${line.qty} — ${lineOptions(line)} — ${money(linePrice(line))}` +
+        (note ? ` — Note: "${note}"` : "");
+    });
+    // keepalive lets the email go out even if the buyer closes the page right away
+    fetch(ORDER_EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(err => console.error("Order email failed:", err));
+  }catch(err){
+    console.error("Order email failed:", err);   // never let email trouble block the thank-you screen
+  }
+}
+
+/* ============================================================
+   Send Order (no payment): emails the order to the shop, with the
+   customer on cc, through FormSubmit. FIRST TIME ONLY: the first
+   order sends an "Activate FormSubmit" email to SEND_ORDER_EMAIL.
+   Open it and click Activate, or Send Order will show an error.
+   Order number format: YYYYMMDDHHMM (local time).
+   ============================================================ */
+const SEND_ORDER_EMAIL = "LittleBotCreates@gmail.com";
+const SEND_ORDER_ENDPOINT = "https://formsubmit.co/ajax/" + SEND_ORDER_EMAIL;
+const orderModal = document.getElementById("orderModal");
+const orderDoneModal = document.getElementById("orderDoneModal");
+
+function makeOrderNumber(){
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  return "" + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + z(d.getHours()) + z(d.getMinutes());
+}
+function showModal(m){ m.classList.add("open"); m.setAttribute("aria-hidden", "false"); }
+function hideModal(m){ m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+
+function openOrderForm(){
+  if (cart.length === 0) return;
+  document.getElementById("orderError").hidden = true;
+  closeCheckout();
+  showModal(orderModal);
+  document.getElementById("ordName").focus();
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  const err = document.getElementById("orderError");
+  const btn = document.getElementById("orderSubmit");
+  const name = document.getElementById("ordName").value.trim();
+  const email = document.getElementById("ordEmail").value.trim();
+  const address = document.getElementById("ordAddress").value.trim();
+  const phone = document.getElementById("ordPhone").value.trim();
+  err.hidden = true;
+  if (!name){ err.textContent = "Please enter your name."; err.hidden = false; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = "Please enter a valid email address."; err.hidden = false; return; }
+  if (cart.length === 0){ err.textContent = "Your cart is empty."; err.hidden = false; return; }
+
+  const orderNo = makeOrderNumber(), total = cartTotal();
+  const payload = {
+    _subject: `Order ${orderNo} — Little Bot Creations`,
+    _template: "table",
+    _captcha: "false",
+    _cc: email,
+    "Order number": orderNo,
+    "Order total": money(total) + " (not paid yet: Send Order)",
+    "Name": name,
+    "Email": email,
+    "Address": address || "Not provided",
+    "Phone": phone || "Not provided",
+    "Order time": new Date().toLocaleString(),
+    email: email,          // FormSubmit uses this as Reply-To
+    name: name,
+  };
+  cart.forEach((line, i) => {
+    const p = byId(line.productId), note = (line.note || "").trim();
+    payload[`Item ${i + 1}`] =
+      `${p ? p.name : line.productId} × ${line.qty} — ${lineOptions(line)} — ${money(linePrice(line))}` +
+      (note ? ` — Note: "${note}"` : "");
+  });
+
+  btn.disabled = true; btn.textContent = "Sending…";
+  try{
+    const res = await fetch(SEND_ORDER_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !(data.success === true || data.success === "true")) throw new Error(data.message || ("HTTP " + res.status));
+    // Success: only now clear the cart and thank the customer.
+    cart = []; saveCart(); renderCart();
+    document.getElementById("orderForm").reset();
+    document.getElementById("orderDoneNo").textContent = "#" + orderNo;
+    document.getElementById("orderDoneEmail").textContent = email;
+    hideModal(orderModal);
+    showModal(orderDoneModal);
+  }catch(ex){
+    console.error("Send Order failed:", ex);
+    const why = String(ex && ex.message || ex);
+    const hint = location.protocol === "file:" ? " (This page is opened from a file. FormSubmit only works when the site is served from a real web address.)" : (/activ/i.test(why) ? " (The FormSubmit activation email for " + SEND_ORDER_EMAIL + " has not been confirmed yet.)" : "");
+    err.textContent = "Order not sent: " + why + hint + " Your cart is saved. You can try again or email " + SEND_ORDER_EMAIL + ".";
+    err.hidden = false;
+  }finally{
+    btn.disabled = false; btn.textContent = "Send Order";
+  }
+}
+
+document.getElementById("sendOrderBtn").addEventListener("click", openOrderForm);
+document.getElementById("orderForm").addEventListener("submit", submitOrder);
+document.getElementById("closeOrderModal").addEventListener("click", () => hideModal(orderModal));
+document.getElementById("closeOrderDone").addEventListener("click", () => hideModal(orderDoneModal));
+document.getElementById("closeOrderDoneX").addEventListener("click", () => hideModal(orderDoneModal));
+
 function renderPaypalButtons(){
   const container = document.getElementById("paypal-button-container");
   if (typeof paypal === "undefined"){
@@ -703,6 +883,7 @@ function renderPaypalButtons(){
   paypalRendered = true;
 
   paypal.Buttons({
+    fundingSource: paypal.FUNDING.PAYPAL,   // show only the PayPal button
     style: { shape: "pill", color: "blue", label: "paypal", height: 45 },
     createOrder: function(data, actions){
       const items = cart.map(line => {
@@ -731,6 +912,7 @@ function renderPaypalButtons(){
     },
     onApprove: function(data, actions){
       return actions.order.capture().then(function(details){
+        sendOrderEmail(details, cart.map(line => ({ ...line })), cartTotal());
         cart = [];
         saveCart();
         renderCart();
@@ -756,7 +938,7 @@ document.getElementById("closeSuccessModal").addEventListener("click", () => {
 });
 
 function closeAllModals(){
-  [productModal, checkoutModal, successModal].forEach(m => {
+  [productModal, checkoutModal, successModal, orderModal, orderDoneModal].forEach(m => {
     m.classList.remove("open");
     m.setAttribute("aria-hidden", "true");
   });
@@ -802,25 +984,10 @@ creatorPhoto.addEventListener("error", () => {
 
 /* ============================================================
    Init
-   Products are fetched from products.json (edited via the Pages CMS
-   admin panel) before anything that depends on them is rendered.
    ============================================================ */
 document.getElementById("year").textContent = new Date().getFullYear();
 renderCategoryPills();
-renderCart(); // cart doesn't need product list to open/close, only to render line items
-
-async function loadProducts(){
-  try{
-    const res = await fetch("products.json", { cache: "no-store" });
-    const data = await res.json();
-    PRODUCTS = Array.isArray(data.products) ? data.products : [];
-  }catch(e){
-    console.error("Could not load products.json:", e);
-    PRODUCTS = [];
-  }
-  renderGrid();
-  renderScrollRow("bestSellersRow", PRODUCTS.filter(p => p.best));
-  renderScrollRow("newPrintsRow", PRODUCTS.filter(p => p.isNew));
-  renderCart(); // re-render now that products are available, so cart items show names/images/prices
-}
-loadProducts();
+renderGrid();
+renderScrollRow("bestSellersRow", PRODUCTS.filter(p => p.best));
+renderScrollRow("newPrintsRow", PRODUCTS.filter(p => p.isNew));
+renderCart();
