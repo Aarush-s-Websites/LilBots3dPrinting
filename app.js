@@ -784,6 +784,8 @@ function sendOrderEmail(details, lines, total){
    Open it and click Activate, or Send Order will show an error.
    Order number format: YYYYMMDDHHMM (local time).
    ============================================================ */
+const APP_VERSION = "order-v3";
+console.log("Little Bot app", APP_VERSION);
 const SEND_ORDER_EMAIL = "LittleBotCreates@gmail.com";
 const SEND_ORDER_ENDPOINT = "https://formsubmit.co/ajax/" + SEND_ORDER_EMAIL;
 const orderModal = document.getElementById("orderModal");
@@ -860,7 +862,15 @@ async function submitOrder(e){
     console.error("Send Order failed:", ex);
     const why = String(ex && ex.message || ex);
     const hint = location.protocol === "file:" ? " (This page is opened from a file. FormSubmit only works when the site is served from a real web address.)" : (/activ/i.test(why) ? " (The FormSubmit activation email for " + SEND_ORDER_EMAIL + " has not been confirmed yet.)" : "");
-    err.textContent = "Order not sent: " + why + hint + " Your cart is saved. You can try again or email " + SEND_ORDER_EMAIL + ".";
+    err.textContent = "[" + APP_VERSION + "] Order not sent: " + why + hint + " Your cart is saved. You can try again or email " + SEND_ORDER_EMAIL + ".";
+    const body = Object.entries(payload).filter(([k]) => !/^_|^email$|^name$/.test(k)).map(([k, v]) => k + ": " + v).join("\n");
+    const msgText = err.textContent;
+    err.innerHTML = "";
+    err.appendChild(document.createTextNode(msgText + " "));
+    const lnk = document.createElement("a");
+    lnk.href = "mailto:" + SEND_ORDER_EMAIL + "?cc=" + encodeURIComponent(email) + "&subject=" + encodeURIComponent("Order " + orderNo + " — Little Bot Creations") + "&body=" + encodeURIComponent(body);
+    lnk.textContent = "Or send this order from your own email app";
+    err.appendChild(lnk);
     err.hidden = false;
   }finally{
     btn.disabled = false; btn.textContent = "Send Order";
