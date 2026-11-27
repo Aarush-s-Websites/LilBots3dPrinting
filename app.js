@@ -875,6 +875,7 @@ document.getElementById("closeOrderDoneX").addEventListener("click", () => hideM
 
 function renderPaypalButtons(){
   const container = document.getElementById("paypal-button-container");
+  if (!container) return;   // PayPal is switched off in index.html
   if (typeof paypal === "undefined"){
     container.innerHTML = '<p style="font-size:.85rem;color:#4A4F72">Payment button unavailable right now — the order form link below still works.</p>';
     return;
