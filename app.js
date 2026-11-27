@@ -996,6 +996,10 @@ creatorPhoto.addEventListener("error", () => {
 /* ============================================================
    Init
    ============================================================ */
+// PayPal is switched off: remove its button and divider even if an older index.html is still live.
+document.querySelectorAll("#paypal-button-container, .or-divider").forEach(el => el.remove());
+document.querySelectorAll(".checkout-note").forEach(el => { if (/paypal/i.test(el.textContent)) el.remove(); });
+{ const sb = document.getElementById("sendOrderBtn"); if (sb){ sb.classList.remove("btn-outline"); sb.classList.add("btn-primary"); sb.textContent = "Send Order"; } }
 document.getElementById("year").textContent = new Date().getFullYear();
 renderCategoryPills();
 renderGrid();
